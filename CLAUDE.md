@@ -135,7 +135,7 @@ CLAUDE.md README.md .gitignore
 - **Dependency management:** commit `Cargo.lock`. Dependabot ecosystems `cargo` +
   `github-actions`, weekly. Optionally mirror maturity-tool's home-rolled
   auto-merge workflow (never checks out PR code; auto-merges dev/patch/minor +
-  actions on green).
+  actions on green; `pull_request` trigger, see `docs/DESIGN-NOTES.md`).
 - **LICENSE: GPL-3.0-or-later** (public, open-source, strong copyleft: forks
   must stay GPL and publish source). The `LICENSE` file is verbatim GPL-3.0;
   source-file headers add the "or later" notice. As sole copyright holder Kevin

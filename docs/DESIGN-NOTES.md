@@ -296,3 +296,18 @@ Three jobs: lint-and-security (fmt, clippy, cargo-audit, cargo-deny, gitleaks),
 test (cargo test - pure functions only; no Wayland or PipeWire in CI), and nix
 (`nix flake check` + `nix build`, the downstream consumption gate). Third-party
 tools are pinned by version. A weekly schedule catches newly disclosed advisories.
+
+## Dependabot auto-merge (.github/workflows/dependabot-automerge.yml)
+
+Enables `gh pr merge --auto --squash` on Dependabot PRs for patch, minor, and
+development-dependency bumps plus all github-actions updates; major production
+bumps stay manual. The merge still waits on branch protection, so nothing lands
+until CI is green. It never checks out or runs PR code: it reads Dependabot's
+metadata and calls the GitHub API.
+
+It triggers on `pull_request`, not `pull_request_target`: since 2026-12-02 GitHub
+blocks `pull_request_target` in public repositories by default, and every run
+ended in `startup_failure`. Dependabot's `pull_request` runs get a read-only token
+unless the job's `permissions` raises it, which this job does for `contents` and
+`pull-requests` only. The job is gated on both the PR author and the actor being
+`dependabot[bot]`.
