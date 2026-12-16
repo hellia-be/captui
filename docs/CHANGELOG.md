@@ -10,6 +10,8 @@ Hand-written, newest first. Not tied to version numbers.
 - Dependabot auto-merge workflow: enables auto-merge on green for patch, minor,
   and development bumps plus all github-actions updates; never checks out PR
   code; major production bumps stay manual.
+- Auto-merge now triggers on `pull_request`: GitHub blocks
+  `pull_request_target` in public repos since 2026-12-02, which broke it.
 
 ## Features
 
